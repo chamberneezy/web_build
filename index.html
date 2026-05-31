@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acctual — Get paid on time</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @font-face {
+      font-family: 'Geist';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url(https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwRGFWfOw.woff2) format('woff2');
+      unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+    }
+    :root {
+      --color-bg: #f7fafc;
+      --color-primary: #000000e6;
+      --color-secondary: #666;
+      --color-brand-dark: #004370;
+      --color-blue: #0098f2;
+      --color-pink: #f200ca;
+      --color-purple: #6c56fc;
+      --color-dark: #1e1e1e;
+      --color-muted: #8d8d8d;
+      --color-surface: #fafafa;
+      --color-white: #fff;
+      --color-blue-light: #0098f229;
+      --color-pink-light: #f200c929;
+      --color-purple-light: #6c55fc29;
+      --color-green: #5d9c06;
+      --color-green-light: #5d9c0629;
+      --color-red: #ff6363;
+      --color-red-light: #ff636329;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Geist', sans-serif;
+      font-size: 12px;
+      background: var(--color-bg);
+      color: var(--color-dark);
+      -webkit-font-smoothing: antialiased;
+    }
+    .nav-link { color: #444; font-size: 13px; }
+    .nav-link:hover { color: #000; }
+    .btn-primary {
+      background: #1e1e1e;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-block;
+      cursor: pointer;
+    }
+    .btn-outline {
+      border: 1px solid #ddd;
+      color: #333;
+      padding: 9px 18px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-block;
+      cursor: pointer;
+      background: #fff;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+    .gradient-blue { color: #0098f2; }
+    .gradient-pink { color: #f200ca; }
+    .gradient-purple { color: #6c56fc; }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid #e8edf2;
+    }
+    .tag-blue { background: var(--color-blue-light); color: var(--color-blue); border-radius: 6px; padding: 3px 10px; font-size: 11px; font-weight: 600; }
+    .tag-pink { background: var(--color-pink-light); color: var(--color-pink); border-radius: 6px; padding: 3px 10px; font-size: 11px; font-weight: 600; }
+    .tag-purple { background: var(--color-purple-light); color: var(--color-purple); border-radius: 6px; padding: 3px 10px; font-size: 11px; font-weight: 600; }
+    .tag-green { background: var(--color-green-light); color: var(--color-green); border-radius: 6px; padding: 3px 10px; font-size: 11px; font-weight: 600; }
+    .tag-red { background: var(--color-red-light); color: var(--color-red); border-radius: 6px; padding: 3px 10px; font-size: 11px; font-weight: 600; }
+    .faq-item { border-bottom: 1px solid #e8edf2; }
+    .faq-icon-vertical {
+      transform: rotate(90deg);
+      transform-origin: 50% 50%;
+      transition: opacity 0.35s cubic-bezier(0.4,0,0.2,1), transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    .faq-item.open .faq-icon-vertical {
+      opacity: 0;
+      transform: rotate(0deg);
+    }
+    .star { color: #f59e0b; }
+    @keyframes wiggle {
+      0%,100% { transform: rotate(0deg) scale(1); }
+      10%      { transform: rotate(-8deg) scale(1.04); }
+      20%      { transform: rotate(8deg) scale(0.97); }
+      30%      { transform: rotate(-10deg) scale(1.05); }
+      40%      { transform: rotate(10deg) scale(0.96); }
+      50%      { transform: rotate(-7deg) scale(1.03); }
+      60%      { transform: rotate(9deg) scale(0.98); }
+      70%      { transform: rotate(-9deg) scale(1.04); }
+      80%      { transform: rotate(6deg) scale(0.97); }
+      90%      { transform: rotate(-4deg) scale(1.01); }
+    }
+    .btn-wiggle {
+      animation: wiggle 0.5s linear infinite;
+      transform-origin: center;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="sticky z-50 w-full" style="top: 12px;">
+  <div class="max-w-6xl mx-auto px-6">
+  <nav class="bg-white border border-gray-200 flex items-center justify-between px-5 h-14 relative" style="border-radius: 9999px; backdrop-filter: blur(8px);">
+    <!-- Logo -->
+    <div class="flex items-center gap-2">
+      <svg width="28" height="18" viewBox="0 0 28 18" fill="none">
+        <ellipse cx="9" cy="9" rx="8.5" ry="8.5" stroke="#1e1e1e" stroke-width="1.8" fill="none"/>
+        <ellipse cx="19" cy="9" rx="8.5" ry="8.5" stroke="#1e1e1e" stroke-width="1.8" fill="none"/>
+      </svg>
+      <span class="font-bold text-sm" style="color:#1e1e1e; letter-spacing:-0.01em;">Acctual</span>
+    </div>
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-7 absolute left-1/2" style="transform:translateX(-50%);">
+      <a href="#" class="nav-link text-sm">Freelancer</a>
+      <a href="#" class="nav-link text-sm">Agency</a>
+      <a href="#" class="nav-link text-sm">Pricing</a>
+      <a href="#" class="nav-link text-sm">Blog</a>
+      <a href="#" class="nav-link text-sm">Guides</a>
+    </div>
+    <!-- Right actions -->
+    <div class="flex items-center gap-3">
+      <a href="#" class="nav-link text-sm hidden md:inline">Log in</a>
+      <a href="#" class="text-sm font-medium text-white px-5 py-2 hidden md:inline" style="background:#1e1e1e; border-radius:9999px;">Sign up for free</a>
+      <!-- Hamburger (mobile only) -->
+      <button id="hamburger-btn" class="md:hidden flex flex-col justify-center items-center gap-1.5 w-8 h-8" aria-label="Open menu">
+        <span class="hamburger-line block" style="position:relative;width:22px;height:4px;display:flex;align-items:center;justify-content:center;">
+          <svg style="position:absolute;" width="17.28" height="4.32" viewBox="0 0 17.28 4.32" overflow="visible"><path d="M 2.72 4.32 C 2 4.32 1.36 4.16 0.8 3.84 C 0.267 3.493 0 3.12 0 2.72 C 0 2.48 0.413 2.213 1.24 1.92 C 2.093 1.6 3.2 1.293 4.56 1 C 5.92 0.707 7.4 0.467 9 0.28 C 10.58 0.096 12.169 0.003 13.76 0 C 15.093 0 16.013 0.173 16.52 0.52 C 17.027 0.84 17.28 1.2 17.28 1.6 C 17.28 1.92 16.813 2.253 15.88 2.6 C 14.973 2.92 13.787 3.213 12.32 3.48 C 10.754 3.736 9.18 3.936 7.6 4.08 C 5.978 4.237 4.35 4.317 2.72 4.32 Z" fill="rgba(0,0,0,0.9)"/></svg>
+        </span>
+        <span class="hamburger-line block" style="position:relative;width:22px;height:4px;display:flex;align-items:center;justify-content:center;">
+          <svg style="position:absolute;" width="17.28" height="4.32" viewBox="0 0 17.28 4.32" overflow="visible"><path d="M 2.72 4.32 C 2 4.32 1.36 4.16 0.8 3.84 C 0.267 3.493 0 3.12 0 2.72 C 0 2.48 0.413 2.213 1.24 1.92 C 2.093 1.6 3.2 1.293 4.56 1 C 5.92 0.707 7.4 0.467 9 0.28 C 10.58 0.096 12.169 0.003 13.76 0 C 15.093 0 16.013 0.173 16.52 0.52 C 17.027 0.84 17.28 1.2 17.28 1.6 C 17.28 1.92 16.813 2.253 15.88 2.6 C 14.973 2.92 13.787 3.213 12.32 3.48 C 10.754 3.736 9.18 3.936 7.6 4.08 C 5.978 4.237 4.35 4.317 2.72 4.32 Z" fill="rgba(0,0,0,0.9)"/></svg>
+        </span>
+        <span class="hamburger-line block" style="position:relative;width:22px;height:4px;display:flex;align-items:center;justify-content:center;">
+          <svg style="position:absolute;" width="17.28" height="4.32" viewBox="0 0 17.28 4.32" overflow="visible"><path d="M 2.72 4.32 C 2 4.32 1.36 4.16 0.8 3.84 C 0.267 3.493 0 3.12 0 2.72 C 0 2.48 0.413 2.213 1.24 1.92 C 2.093 1.6 3.2 1.293 4.56 1 C 5.92 0.707 7.4 0.467 9 0.28 C 10.58 0.096 12.169 0.003 13.76 0 C 15.093 0 16.013 0.173 16.52 0.52 C 17.027 0.84 17.28 1.2 17.28 1.6 C 17.28 1.92 16.813 2.253 15.88 2.6 C 14.973 2.92 13.787 3.213 12.32 3.48 C 10.754 3.736 9.18 3.936 7.6 4.08 C 5.978 4.237 4.35 4.317 2.72 4.32 Z" fill="rgba(0,0,0,0.9)"/></svg>
+        </span>
+      </button>
+    </div>
+  </nav>
+  </div>
+</div>
+
+<!-- FULLSCREEN MOBILE MENU -->
+<div id="mobile-menu" style="position:fixed;inset:0;background:#fff;z-index:100;display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:translateY(16px);transition:opacity 0.45s cubic-bezier(0.16,1,0.3,1),transform 0.45s cubic-bezier(0.16,1,0.3,1);">
+  <!-- Header row -->
+  <div class="flex items-center justify-between px-6 pt-6 pb-4">
+    <div class="flex items-center gap-2">
+      <svg width="28" height="18" viewBox="0 0 28 18" fill="none">
+        <ellipse cx="9" cy="9" rx="8.5" ry="8.5" stroke="#1e1e1e" stroke-width="1.8" fill="none"/>
+        <ellipse cx="19" cy="9" rx="8.5" ry="8.5" stroke="#1e1e1e" stroke-width="1.8" fill="none"/>
+      </svg>
+      <span class="font-bold text-sm" style="color:#1e1e1e; letter-spacing:-0.01em;">Acctual</span>
+    </div>
+    <!-- Close button: two crossing pill strokes -->
+    <button id="menu-close-btn" aria-label="Close menu" style="position:relative;width:28px;height:28px;display:flex;align-items:center;justify-content:center;">
+      <svg style="position:absolute;transform:rotate(45deg);" width="17.28" height="4.32" viewBox="0 0 17.28 4.32" overflow="visible"><path d="M 2.72 4.32 C 2 4.32 1.36 4.16 0.8 3.84 C 0.267 3.493 0 3.12 0 2.72 C 0 2.48 0.413 2.213 1.24 1.92 C 2.093 1.6 3.2 1.293 4.56 1 C 5.92 0.707 7.4 0.467 9 0.28 C 10.58 0.096 12.169 0.003 13.76 0 C 15.093 0 16.013 0.173 16.52 0.52 C 17.027 0.84 17.28 1.2 17.28 1.6 C 17.28 1.92 16.813 2.253 15.88 2.6 C 14.973 2.92 13.787 3.213 12.32 3.48 C 10.754 3.736 9.18 3.936 7.6 4.08 C 5.978 4.237 4.35 4.317 2.72 4.32 Z" fill="rgba(0,0,0,0.9)"/></svg>
+      <svg style="position:absolute;transform:rotate(-45deg);" width="17.28" height="4.32" viewBox="0 0 17.28 4.32" overflow="visible"><path d="M 2.72 4.32 C 2 4.32 1.36 4.16 0.8 3.84 C 0.267 3.493 0 3.12 0 2.72 C 0 2.48 0.413 2.213 1.24 1.92 C 2.093 1.6 3.2 1.293 4.56 1 C 5.92 0.707 7.4 0.467 9 0.28 C 10.58 0.096 12.169 0.003 13.76 0 C 15.093 0 16.013 0.173 16.52 0.52 C 17.027 0.84 17.28 1.2 17.28 1.6 C 17.28 1.92 16.813 2.253 15.88 2.6 C 14.973 2.92 13.787 3.213 12.32 3.48 C 10.754 3.736 9.18 3.936 7.6 4.08 C 5.978 4.237 4.35 4.317 2.72 4.32 Z" fill="rgba(0,0,0,0.9)"/></svg>
+    </button>
+  </div>
+  <!-- Links -->
+  <nav class="flex flex-col flex-1 justify-center px-8 gap-2">
+    <a href="#" class="text-4xl font-bold py-3 border-b border-gray-100" style="color:#1e1e1e; letter-spacing:-0.02em;">Freelancer</a>
+    <a href="#" class="text-4xl font-bold py-3 border-b border-gray-100" style="color:#1e1e1e; letter-spacing:-0.02em;">Agency</a>
+    <a href="#" class="text-4xl font-bold py-3 border-b border-gray-100" style="color:#1e1e1e; letter-spacing:-0.02em;">Pricing</a>
+    <a href="#" class="text-4xl font-bold py-3 border-b border-gray-100" style="color:#1e1e1e; letter-spacing:-0.02em;">Blog</a>
+    <a href="#" class="text-4xl font-bold py-3" style="color:#1e1e1e; letter-spacing:-0.02em;">Guides</a>
+  </nav>
+  <!-- Bottom actions -->
+  <div class="px-8 pb-10 flex flex-col gap-3">
+    <a href="#" class="text-center py-4 text-sm font-medium border border-gray-200 text-gray-700" style="border-radius:9999px;">Log in</a>
+    <a href="#" class="text-center py-4 text-sm font-medium text-white" style="background:#1e1e1e; border-radius:9999px;">Sign up for free</a>
+  </div>
+</div>
+
+<script>
+  const hamburgerBtn = document.getElementById('hamburger-btn');
+  const menuCloseBtn = document.getElementById('menu-close-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  function openMenu() {
+    mobileMenu.style.opacity = '1';
+    mobileMenu.style.transform = 'translateY(0)';
+    mobileMenu.style.pointerEvents = 'auto';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMenu() {
+    mobileMenu.style.opacity = '0';
+    mobileMenu.style.transform = 'translateY(16px)';
+    mobileMenu.style.pointerEvents = 'none';
+    document.body.style.overflow = '';
+  }
+
+  hamburgerBtn.addEventListener('click', openMenu);
+  menuCloseBtn.addEventListener('click', closeMenu);
+</script>
+
+<!-- HERO -->
+<section class="pt-20 pb-0 text-center px-6 relative overflow-hidden">
+  <div class="max-w-6xl mx-auto relative">
+    <!-- Center text -->
+    <div class="max-w-2xl mx-auto relative z-10">
+      <div class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-1.5 mb-6">
+        <span class="text-xs text-gray-500">Trusted by 10,000+ freelancers</span>
+        <span class="text-xs font-semibold" style="color:#0098f2;">Learn more →</span>
+      </div>
+
+      <!-- Desktop only: h1 / p / buttons sit beside the floating cards -->
+      <div class="hidden md:block">
+        <h1 class="text-6xl font-bold leading-tight mb-5" style="color:#1e1e1e; letter-spacing:-0.03em; line-height:1.1;">
+          Get paid on time
+        </h1>
+        <p class="text-base text-gray-500 mb-8 max-w-lg mx-auto leading-relaxed">
+          Acctual makes it easy to send professional invoices, automate payment reminders, and get paid faster.
+        </p>
+        <div class="flex items-center justify-center gap-3 mb-10">
+          <a href="#" class="btn-primary btn-wiggle text-sm py-3 px-7" onclick="openVideoModal(); return false;">Start for free</a>
+          <a href="#" class="btn-outline text-sm py-3 px-7">See how it works</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cards: flex row on mobile, transparent wrapper (contents) on desktop so absolute positioning works -->
+    <div class="flex gap-3 px-4 mb-4 md:contents">
+
+      <!-- Floating left card -->
+      <div class="flex-1 md:flex-none md:absolute md:left-0 md:top-8 z-20 md:w-[230px]">
+        <div class="card p-5 text-left h-full" style="transform:rotate(-3deg); box-shadow:0 8px 32px rgba(0,0,0,0.12);">
+          <div class="text-xs font-medium text-gray-500 mb-2">Invoice paid</div>
+          <div class="text-2xl font-bold text-gray-900 mb-3">$4,800.00</div>
+          <div class="flex items-center gap-2">
+            <div class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style="background:var(--color-green-light);">
+              <svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5L3.5 6.5L7.5 2.5" stroke="#5d9c06" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="text-sm font-medium" style="color:#5d9c06;">Paid · 2 min ago</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating right card -->
+      <div class="flex-1 md:flex-none md:absolute md:right-0 md:top-4 z-20 md:w-[220px]">
+        <div class="card p-5 text-left h-full" style="transform:rotate(2deg); box-shadow:0 8px 32px rgba(0,0,0,0.12);">
+          <div class="text-xs font-medium text-gray-500 mb-3">Payment reminder sent</div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold text-white" style="background:#6c56fc;">AC</div>
+            <div>
+              <div class="text-sm font-semibold text-gray-900">Acme Corp</div>
+              <div class="text-xs text-gray-400">Due in 3 days</div>
+            </div>
+          </div>
+          <div class="text-lg font-bold" style="color:#6c56fc;">$12,500.00</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Mobile only: h1 / p / buttons below the cards -->
+    <div class="md:hidden text-center px-4 pt-4 pb-8">
+      <h1 class="text-4xl font-bold mb-4" style="color:#1e1e1e; letter-spacing:-0.03em; line-height:1.1;">
+        Get paid on time
+      </h1>
+      <p class="text-base text-gray-500 mb-8 leading-relaxed">
+        Acctual makes it easy to send professional invoices, automate payment reminders, and get paid faster.
+      </p>
+      <div class="flex items-center justify-center gap-3">
+        <a href="#" class="btn-primary btn-wiggle text-sm py-3 px-7" onclick="openVideoModal(); return false;">Start for free</a>
+        <a href="#" class="btn-outline text-sm py-3 px-7">See how it works</a>
+      </div>
+    </div>
+
+    <!-- App mockup -->
+    <div class="relative mx-auto mt-6" style="max-width:760px;">
+      <div class="card shadow-2xl overflow-hidden" style="border-radius:16px 16px 0 0; border-bottom:none;">
+        <div class="bg-gray-50 px-4 py-2.5 flex items-center gap-2 border-b border-gray-100">
+          <div class="flex gap-1.5">
+            <div class="w-2.5 h-2.5 rounded-full" style="background:#ff5f57;"></div>
+            <div class="w-2.5 h-2.5 rounded-full" style="background:#febc2e;"></div>
+            <div class="w-2.5 h-2.5 rounded-full" style="background:#28c840;"></div>
+          </div>
+          <div class="flex-1 bg-white rounded text-xs text-gray-400 text-center py-1 mx-10 border border-gray-200 leading-none">app.acctual.com/invoices</div>
+        </div>
+        <div class="p-6 text-left" style="background:#fafafa;">
+          <!-- Stats row -->
+          <div class="grid grid-cols-3 gap-3 mb-5">
+            <div class="bg-white rounded-xl p-4 border border-gray-100">
+              <div class="text-xs text-gray-400 mb-1">Total invoiced</div>
+              <div class="text-xl font-bold text-gray-900">$24,500</div>
+              <div class="text-xs mt-1" style="color:#5d9c06;">↑ 12% this month</div>
+            </div>
+            <div class="bg-white rounded-xl p-4 border border-gray-100">
+              <div class="text-xs text-gray-400 mb-1">Outstanding</div>
+              <div class="text-xl font-bold text-gray-900">$8,200</div>
+              <div class="text-xs text-red-400 mt-1">3 overdue</div>
+            </div>
+            <div class="bg-white rounded-xl p-4 border border-gray-100">
+              <div class="text-xs text-gray-400 mb-1">Paid on time</div>
+              <div class="text-xl font-bold text-gray-900">94%</div>
+              <div class="text-xs mt-1" style="color:#5d9c06;">↑ 8% vs last month</div>
+            </div>
+          </div>
+          <!-- Invoice table -->
+          <div class="bg-white rounded-xl border border-gray-100 overflow-hidden">
+            <div class="grid grid-cols-5 px-4 py-2.5 text-xs text-gray-400 border-b border-gray-100 bg-gray-50">
+              <span class="col-span-2">Client</span><span>Amount</span><span>Due date</span><span>Status</span>
+            </div>
+            <div class="divide-y divide-gray-50">
+              <div class="grid grid-cols-5 px-4 py-3 text-xs text-gray-700 items-center">
+                <span class="col-span-2 font-medium">Designco Studio</span><span>$3,200</span><span class="text-gray-400">Jun 15</span><span><span class="tag-green">Paid</span></span>
+              </div>
+              <div class="grid grid-cols-5 px-4 py-3 text-xs text-gray-700 items-center">
+                <span class="col-span-2 font-medium">Webflow Inc</span><span>$1,800</span><span class="text-gray-400">Jun 20</span><span><span class="tag-blue">Pending</span></span>
+              </div>
+              <div class="grid grid-cols-5 px-4 py-3 text-xs text-gray-700 items-center">
+                <span class="col-span-2 font-medium">Startup Labs</span><span>$5,500</span><span class="text-gray-400">Jun 8</span><span><span class="tag-red">Overdue</span></span>
+              </div>
+              <div class="grid grid-cols-5 px-4 py-3 text-xs text-gray-700 items-center">
+                <span class="col-span-2 font-medium">Acme Corp</span><span>$12,500</span><span class="text-gray-400">Jun 28</span><span><span class="tag-purple">Draft</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAR REVIEW + LOGOS -->
+<section class="pt-12 pb-10 bg-white border-t border-gray-100">
+  <div class="max-w-3xl mx-auto px-6 text-center">
+    <div class="flex items-center justify-center gap-1 mb-3">
+      <span class="star text-xl">★</span><span class="star text-xl">★</span><span class="star text-xl">★</span><span class="star text-xl">★</span><span class="star text-xl">★</span>
+    </div>
+    <p class="text-sm font-medium text-gray-700 mb-1">"Best invoicing tool I've ever used. My clients pay faster now."</p>
+    <p class="text-xs text-gray-400 mb-8">— From 2,400+ verified reviews on G2 and Capterra</p>
+    <div class="flex items-center justify-center gap-10 flex-wrap">
+      <span class="text-gray-300 font-semibold text-sm tracking-widest uppercase">Stripe</span>
+      <span class="text-gray-300 font-semibold text-sm tracking-widest uppercase">QuickBooks</span>
+      <span class="text-gray-300 font-semibold text-sm tracking-widest uppercase">Xero</span>
+      <span class="text-gray-300 font-semibold text-sm tracking-widest uppercase">Zapier</span>
+      <span class="text-gray-300 font-semibold text-sm tracking-widest uppercase">Slack</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES — "We designed an product that works harder for your business" -->
+<section class="py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+      <p class="section-label mb-3">Features</p>
+      <h2 class="text-3xl font-bold" style="color:#1e1e1e; letter-spacing:-0.02em;">We designed a product that<br>works harder for your business.</h2>
+    </div>
+
+    <div class="grid grid-cols-3 gap-5">
+      <!-- Feature 1 -->
+      <div class="card p-6">
+        <span class="tag-blue inline-block mb-4">Online payments</span>
+        <h3 class="text-sm font-semibold text-gray-900 mb-2">Accept payment directly from invoices</h3>
+        <p class="text-xs text-gray-500 leading-relaxed">Credit cards, bank transfers, and more. Clients click and pay in seconds — no friction, no friction.</p>
+      </div>
+      <!-- Feature 2 -->
+      <div class="card p-6">
+        <span class="tag-pink inline-block mb-4">Smart reminders</span>
+        <h3 class="text-sm font-semibold text-gray-900 mb-2">Automated follow-ups that actually work</h3>
+        <p class="text-xs text-gray-500 leading-relaxed">AI-timed reminders sent at the right moment to maximize on-time payment rates without annoying clients.</p>
+      </div>
+      <!-- Feature 3 -->
+      <div class="card p-6">
+        <span class="tag-purple inline-block mb-4">Integrations</span>
+        <h3 class="text-sm font-semibold text-gray-900 mb-2">Works with your existing tools</h3>
+        <p class="text-xs text-gray-500 leading-relaxed">Sync with QuickBooks, Xero, Stripe, and Zapier. Your workflow, enhanced — not replaced.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCOUNTING FEATURE — "Accounting platforms are a stone cold mess" -->
+<section class="py-20 px-6" style="background:#fff;">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid grid-cols-2 gap-16 items-center">
+      <div>
+        <p class="section-label mb-3">Invoicing</p>
+        <h2 class="text-3xl font-bold mb-4" style="color:#1e1e1e; letter-spacing:-0.02em;">Accounting platforms are a stone cold mess for creative freelancers.</h2>
+        <p class="text-sm text-gray-500 leading-relaxed mb-8">We built Acctual specifically for freelancers and small agencies who need to get paid — not spend hours learning complex software.</p>
+        <div class="space-y-4">
+          <div class="flex items-start gap-3">
+            <div class="w-5 h-5 rounded-full flex items-center justify-center mt-0.5 flex-shrink-0" style="background:var(--color-green-light);">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5L4 7L8 3" stroke="#5d9c06" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="text-sm text-gray-600">Create and send invoices in under 60 seconds</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-5 h-5 rounded-full flex items-center justify-center mt-0.5 flex-shrink-0" style="background:var(--color-green-light);">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5L4 7L8 3" stroke="#5d9c06" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="text-sm text-gray-600">Custom branding with your logo and colors</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-5 h-5 rounded-full flex items-center justify-center mt-0.5 flex-shrink-0" style="background:var(--color-green-light);">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5L4 7L8 3" stroke="#5d9c06" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="text-sm text-gray-600">Multi-currency support for global clients</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <img src="https://placehold.co/560x420/f0f4f8/94a3b8?text=Invoice+Editor" alt="Invoice editor" class="rounded-2xl w-full shadow-lg" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAVE TIME PAYMENTS -->
+<section class="py-20 px-6" style="background:var(--color-bg);">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid grid-cols-2 gap-16 items-center">
+      <div>
+        <img src="https://placehold.co/560x420/e0eaf5/94a3b8?text=Payment+Flow" alt="Payment flow" class="rounded-2xl w-full shadow-lg" />
+      </div>
+      <div>
+        <p class="section-label mb-3">Payments</p>
+        <h2 class="text-3xl font-bold mb-4" style="color:#1e1e1e; letter-spacing:-0.02em;">Save time on payments. No more chasing.</h2>
+        <p class="text-sm text-gray-500 leading-relaxed mb-8">Automated workflows handle payment reminders, follow-ups, and reconciliation so you can focus on your actual work.</p>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-white rounded-xl p-4 border border-gray-100">
+            <div class="text-2xl font-bold mb-1" style="color:#0098f2;">2.3x</div>
+            <div class="text-xs text-gray-500">faster average payment time</div>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-gray-100">
+            <div class="text-2xl font-bold mb-1" style="color:#6c56fc;">94%</div>
+            <div class="text-xs text-gray-500">on-time payment rate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN SECTION -->
+<section class="py-20 px-6 bg-white">
+  <div class="max-w-6xl mx-auto">
+    <!-- Heading -->
+    <h2 class="text-5xl font-bold mb-10 max-w-2xl" style="color:#1e1e1e; letter-spacing:-0.03em; line-height:1.1;">We designed a faster invoice experience with lower fees</h2>
+
+    <!-- Two-column subtext -->
+    <div class="grid grid-cols-2 gap-16 mb-10">
+      <p class="text-xl font-semibold leading-snug" style="color:#1e1e1e;">Create a beautiful invoice without hiring a professional designer</p>
+      <p class="text-sm leading-relaxed" style="color:#8d8d8d;"><span class="font-semibold" style="color:#1e1e1e;">Your clients deserve a great payment experience.</span> Acctual generates stunning, minimalist invoices that include your logo and client details in a few clicks. You can send as many invoices as you like. We'll never charge a monthly subscription.</p>
+    </div>
+
+    <!-- Full-width photo -->
+    <div class="rounded-2xl overflow-hidden mb-8" style="height:520px;">
+      <img src="https://placehold.co/1152x520/c8b89a/8a7060?text=Invoice+on+desk" alt="Invoice on desk with tools" class="w-full h-full object-cover" />
+    </div>
+
+    <!-- Stars + testimonial -->
+    <div>
+      <div class="flex gap-0.5 mb-3">
+        <span style="color:#f59e0b; font-size:20px;">★</span>
+        <span style="color:#f59e0b; font-size:20px;">★</span>
+        <span style="color:#f59e0b; font-size:20px;">★</span>
+        <span style="color:#f59e0b; font-size:20px;">★</span>
+        <span style="color:#f59e0b; font-size:20px;">★</span>
+      </div>
+      <p class="text-lg font-medium mb-2 max-w-lg" style="color:#1e1e1e;">"I used to design each invoice in Figma. Now I can share a beautiful invoice with one click in Acctual."</p>
+      <p class="text-sm italic" style="color:#8d8d8d;">Harry Alexandroff, Designer</p>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOMATION SECTION -->
+<section class="py-20 px-6 bg-white">
+  <div class="max-w-6xl mx-auto">
+    <!-- Two-column header -->
+    <div class="grid grid-cols-2 gap-16 mb-10 items-start">
+      <h2 class="text-5xl font-bold" style="color:#1e1e1e; letter-spacing:-0.03em; line-height:1.1;">Send one payment link that offers every method and lowers your fees</h2>
+      <p class="text-sm leading-relaxed pt-2" style="color:#8d8d8d;"><span class="font-semibold" style="color:#1e1e1e;">You don't need to juggle payment platforms.</span> Our invoices include a secure link that gives your clients the freedom to pay with credit cards, bank transfers (ACH/SEPA) or stablecoins (USDC/USDT). Fees on bank transfers and stablecoins are only 1%.</p>
+    </div>
+
+    <!-- Full-width photo with UI overlay -->
+    <div class="rounded-2xl overflow-hidden relative mb-8" style="height:520px;">
+      <img src="https://placehold.co/1152x520/5c3d2a/3a2418?text=Keyboard+on+desk" alt="Keyboard on wooden desk" class="w-full h-full object-cover" />
+      <!-- Payment method card overlay -->
+      <div class="absolute inset-0 flex items-center justify-center">
+        <div class="bg-white rounded-2xl shadow-2xl p-6" style="width:360px;">
+          <p class="text-xs font-semibold tracking-widest uppercase mb-4" style="color:#8d8d8d;">Payment Method</p>
+          <!-- Method buttons -->
+          <div class="grid grid-cols-3 gap-2 mb-4">
+            <button class="border rounded-xl py-3 px-2 flex flex-col items-center gap-1.5 border-gray-200 hover:border-gray-400">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e1e1e" stroke-width="1.5"><path d="M3 9H21M3 15H21M10 3L7 21M17 3L14 21"/></svg>
+              <span class="text-xs font-medium text-gray-700">Bank</span>
+            </button>
+            <button class="border rounded-xl py-3 px-2 flex flex-col items-center gap-1.5 border-gray-800 bg-gray-50">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e1e1e" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              <span class="text-xs font-medium text-gray-900">Card</span>
+            </button>
+            <button class="border rounded-xl py-3 px-2 flex flex-col items-center gap-1.5 border-gray-200 hover:border-gray-400">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e1e1e" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M8 9h8M8 15h8"/></svg>
+              <span class="text-xs font-medium text-gray-700">Crypto</span>
+            </button>
+          </div>
+          <!-- Currency row -->
+          <div class="flex gap-2 mb-4">
+            <div class="flex-1 border border-gray-200 rounded-xl px-3 py-2.5 flex items-center gap-2">
+              <span class="text-base">🇺🇸</span>
+              <span class="text-sm text-gray-700">USD</span>
+              <svg class="ml-auto" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 5L6 8L9 5" stroke="#8d8d8d" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <div class="border border-gray-200 rounded-xl px-3 py-2.5 flex items-center gap-1.5">
+              <span class="text-sm text-gray-700">ACH</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 5L6 8L9 5" stroke="#8d8d8d" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+          <!-- CTA -->
+          <button class="w-full py-3.5 rounded-full text-sm font-semibold text-white" style="background:#1e1e1e;">Get paid with Acctual</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stars + testimonial -->
+    <div>
+      <div class="flex gap-0.5 mb-3">
+        <span style="color:#f59e0b; font-size:20px;">★</span>
+        <span style="color:#f59e0b; font-size:20px;">★</span>
+        <span style="color:#f59e0b; font-size:20px;">★</span>
+        <span style="color:#f59e0b; font-size:20px;">★</span>
+        <span style="color:#f59e0b; font-size:20px;">★</span>
+      </div>
+      <p class="text-lg font-medium mb-2 max-w-xl" style="color:#1e1e1e;">"Our workflow is faster and more accurate thanks to Acctual. Payments are always under one invoice number, even if customers switch from ACH to crypto."</p>
+      <p class="text-sm italic" style="color:#8d8d8d;">Amin Hakim, Operations at Airfoil</p>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO SECTION 2 -->
+<section class="py-0">
+  <div class="grid grid-cols-2" style="min-height:480px;">
+    <div class="flex items-center p-16 bg-white order-1">
+      <div>
+        <p class="section-label mb-3">Analytics</p>
+        <h2 class="text-3xl font-bold mb-4" style="color:#1e1e1e; letter-spacing:-0.02em;">Know exactly where your money is at all times.</h2>
+        <p class="text-sm text-gray-500 leading-relaxed mb-6">Real-time dashboards show cash flow, outstanding invoices, and payment trends so you're always in control.</p>
+        <a href="#" class="btn-outline text-sm py-3 px-6">Learn more</a>
+      </div>
+    </div>
+    <div style="background:#e8f0f5;" class="relative overflow-hidden order-2">
+      <img src="https://placehold.co/720x480/c5d8e8/8fb0c8?text=Photo" alt="" class="w-full h-full object-cover" />
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL SECTION -->
+<section class="py-24 px-6" style="background:var(--color-bg);">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-12">
+      <p class="section-label mb-3">Testimonials</p>
+      <h2 class="text-3xl font-bold" style="color:#1e1e1e; letter-spacing:-0.02em;">Loved by freelancers and agencies.</h2>
+    </div>
+    <div class="grid grid-cols-3 gap-5">
+      <div class="card p-6">
+        <div class="flex mb-3"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="text-sm text-gray-600 leading-relaxed mb-4">"Acctual cut my time spent on invoicing by 80%. I get paid faster and I no longer chase clients."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-gray-200"></div>
+          <div>
+            <div class="text-xs font-semibold text-gray-800">Sarah K.</div>
+            <div class="text-xs text-gray-400">Freelance Designer</div>
+          </div>
+        </div>
+      </div>
+      <div class="card p-6">
+        <div class="flex mb-3"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="text-sm text-gray-600 leading-relaxed mb-4">"The automated reminders are a game changer. My clients now pay on time without me having to ask."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-gray-200"></div>
+          <div>
+            <div class="text-xs font-semibold text-gray-800">Marcus T.</div>
+            <div class="text-xs text-gray-400">Creative Agency</div>
+          </div>
+        </div>
+      </div>
+      <div class="card p-6">
+        <div class="flex mb-3"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="text-sm text-gray-600 leading-relaxed mb-4">"Finally, invoicing software that doesn't feel like it was built in 2005. Beautiful, simple, effective."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-gray-200"></div>
+          <div>
+            <div class="text-xs font-semibold text-gray-800">Priya M.</div>
+            <div class="text-xs text-gray-400">Consultant</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="py-24 px-6 text-center" style="background:#1e1e1e;">
+  <div class="max-w-2xl mx-auto">
+    <h2 class="text-4xl font-bold text-white mb-4" style="letter-spacing:-0.02em;">Send an invoice that gets you paid faster</h2>
+    <p class="text-sm mb-8" style="color:#8d8d8d;">Join thousands of freelancers and agencies who get paid on time, every time.</p>
+    <a href="#" class="btn-primary btn-wiggle bg-white text-gray-900 text-sm py-3 px-8" style="background:#fff;color:#1e1e1e;" onclick="openVideoModal(); return false;">Start for free</a>
+    <p class="text-xs mt-4" style="color:#8d8d8d;">No credit card required · Free 14-day trial</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="py-24 px-6" style="background:#fff;">
+  <div class="max-w-2xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold" style="color:#1e1e1e; letter-spacing:-0.02em;">FAQs</h2>
+    </div>
+    <div class="space-y-0">
+
+      <div class="faq-item">
+        <button class="faq-trigger w-full flex justify-between items-center py-5 text-left">
+          <span class="text-sm font-medium text-gray-800">How do I get started with Acctual?</span>
+          <span class="faq-icon flex-shrink-0 ml-4" style="position:relative;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;">
+            <svg style="position:absolute;" width="17.28" height="4.32" viewBox="0 0 17.28 4.32" overflow="visible"><path d="M 2.72 4.32 C 2 4.32 1.36 4.16 0.8 3.84 C 0.267 3.493 0 3.12 0 2.72 C 0 2.48 0.413 2.213 1.24 1.92 C 2.093 1.6 3.2 1.293 4.56 1 C 5.92 0.707 7.4 0.467 9 0.28 C 10.58 0.096 12.169 0.003 13.76 0 C 15.093 0 16.013 0.173 16.52 0.52 C 17.027 0.84 17.28 1.2 17.28 1.6 C 17.28 1.92 16.813 2.253 15.88 2.6 C 14.973 2.92 13.787 3.213 12.32 3.48 C 10.754 3.736 9.18 3.936 7.6 4.08 C 5.978 4.237 4.35 4.317 2.72 4.32 Z" fill="rgba(0,0,0,0.9)"/></svg>
+            <svg class="faq-icon-vertical" style="position:absolute;" width="17.28" height="4.32" viewBox="0 0 17.28 4.32" overflow="visible"><path d="M 2.72 4.32 C 2 4.32 1.36 4.16 0.8 3.84 C 0.267 3.493 0 3.12 0 2.72 C 0 2.48 0.413 2.213 1.24 1.92 C 2.093 1.6 3.2 1.293 4.56 1 C 5.92 0.707 7.4 0.467 9 0.28 C 10.58 0.096 12.169 0.003 13.76 0 C 15.093 0 16.013 0.173 16.52 0.52 C 17.027 0.84 17.28 1.2 17.28 1.6 C 17.28 1.92 16.813 2.253 15.88 2.6 C 14.973 2.92 13.787 3.213 12.32 3.48 C 10.754 3.736 9.18 3.936 7.6 4.08 C 5.978 4.237 4.35 4.317 2.72 4.32 Z" fill="rgba(0,0,0,0.9)"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer hidden pb-5">
+          <p class="text-sm text-gray-500 leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger w-full flex justify-between items-center py-5 text-left">
+          <span class="text-sm font-medium text-gray-800">What payment methods do you support?</span>
+          <span class="faq-icon flex-shrink-0 ml-4" style="position:relative;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;">
+            <svg style="position:absolute;" width="17.28" height="4.32" viewBox="0 0 17.28 4.32" overflow="visible"><path d="M 2.72 4.32 C 2 4.32 1.36 4.16 0.8 3.84 C 0.267 3.493 0 3.12 0 2.72 C 0 2.48 0.413 2.213 1.24 1.92 C 2.093 1.6 3.2 1.293 4.56 1 C 5.92 0.707 7.4 0.467 9 0.28 C 10.58 0.096 12.169 0.003 13.76 0 C 15.093 0 16.013 0.173 16.52 0.52 C 17.027 0.84 17.28 1.2 17.28 1.6 C 17.28 1.92 16.813 2.253 15.88 2.6 C 14.973 2.92 13.787 3.213 12.32 3.48 C 10.754 3.736 9.18 3.936 7.6 4.08 C 5.978 4.237 4.35 4.317 2.72 4.32 Z" fill="rgba(0,0,0,0.9)"/></svg>
+            <svg class="faq-icon-vertical" style="position:absolute;" width="17.28" height="4.32" viewBox="0 0 17.28 4.32" overflow="visible"><path d="M 2.72 4.32 C 2 4.32 1.36 4.16 0.8 3.84 C 0.267 3.493 0 3.12 0 2.72 C 0 2.48 0.413 2.213 1.24 1.92 C 2.093 1.6 3.2 1.293 4.56 1 C 5.92 0.707 7.4 0.467 9 0.28 C 10.58 0.096 12.169 0.003 13.76 0 C 15.093 0 16.013 0.173 16.52 0.52 C 17.027 0.84 17.28 1.2 17.28 1.6 C 17.28 1.92 16.813 2.253 15.88 2.6 C 14.973 2.92 13.787 3.213 12.32 3.48 C 10.754 3.736 9.18 3.936 7.6 4.08 C 5.978 4.237 4.35 4.317 2.72 4.32 Z" fill="rgba(0,0,0,0.9)"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer hidden pb-5">
+          <p class="text-sm text-gray-500 leading-relaxed mb-3">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+          <p class="text-sm text-gray-500 leading-relaxed">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger w-full flex justify-between items-center py-5 text-left">
+          <span class="text-sm font-medium text-gray-800">Can I customize my invoice templates?</span>
+          <span class="faq-icon flex-shrink-0 ml-4" style="position:relative;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;">
+            <svg style="position:absolute;" width="17.28" height="4.32" viewBox="0 0 17.28 4.32" overflow="visible"><path d="M 2.72 4.32 C 2 4.32 1.36 4.16 0.8 3.84 C 0.267 3.493 0 3.12 0 2.72 C 0 2.48 0.413 2.213 1.24 1.92 C 2.093 1.6 3.2 1.293 4.56 1 C 5.92 0.707 7.4 0.467 9 0.28 C 10.58 0.096 12.169 0.003 13.76 0 C 15.093 0 16.013 0.173 16.52 0.52 C 17.027 0.84 17.28 1.2 17.28 1.6 C 17.28 1.92 16.813 2.253 15.88 2.6 C 14.973 2.92 13.787 3.213 12.32 3.48 C 10.754 3.736 9.18 3.936 7.6 4.08 C 5.978 4.237 4.35 4.317 2.72 4.32 Z" fill="rgba(0,0,0,0.9)"/></svg>
+            <svg class="faq-icon-vertical" style="position:absolute;" width="17.28" height="4.32" viewBox="0 0 17.28 4.32" overflow="visible"><path d="M 2.72 4.32 C 2 4.32 1.36 4.16 0.8 3.84 C 0.267 3.493 0 3.12 0 2.72 C 0 2.48 0.413 2.213 1.24 1.92 C 2.093 1.6 3.2 1.293 4.56 1 C 5.92 0.707 7.4 0.467 9 0.28 C 10.58 0.096 12.169 0.003 13.76 0 C 15.093 0 16.013 0.173 16.52 0.52 C 17.027 0.84 17.28 1.2 17.28 1.6 C 17.28 1.92 16.813 2.253 15.88 2.6 C 14.973 2.92 13.787 3.213 12.32 3.48 C 10.754 3.736 9.18 3.936 7.6 4.08 C 5.978 4.237 4.35 4.317 2.72 4.32 Z" fill="rgba(0,0,0,0.9)"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer hidden pb-5">
+          <p class="text-sm text-gray-500 leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger w-full flex justify-between items-center py-5 text-left">
+          <span class="text-sm font-medium text-gray-800">Is there a free plan?</span>
+          <span class="faq-icon flex-shrink-0 ml-4" style="position:relative;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;">
+            <svg style="position:absolute;" width="17.28" height="4.32" viewBox="0 0 17.28 4.32" overflow="visible"><path d="M 2.72 4.32 C 2 4.32 1.36 4.16 0.8 3.84 C 0.267 3.493 0 3.12 0 2.72 C 0 2.48 0.413 2.213 1.24 1.92 C 2.093 1.6 3.2 1.293 4.56 1 C 5.92 0.707 7.4 0.467 9 0.28 C 10.58 0.096 12.169 0.003 13.76 0 C 15.093 0 16.013 0.173 16.52 0.52 C 17.027 0.84 17.28 1.2 17.28 1.6 C 17.28 1.92 16.813 2.253 15.88 2.6 C 14.973 2.92 13.787 3.213 12.32 3.48 C 10.754 3.736 9.18 3.936 7.6 4.08 C 5.978 4.237 4.35 4.317 2.72 4.32 Z" fill="rgba(0,0,0,0.9)"/></svg>
+            <svg class="faq-icon-vertical" style="position:absolute;" width="17.28" height="4.32" viewBox="0 0 17.28 4.32" overflow="visible"><path d="M 2.72 4.32 C 2 4.32 1.36 4.16 0.8 3.84 C 0.267 3.493 0 3.12 0 2.72 C 0 2.48 0.413 2.213 1.24 1.92 C 2.093 1.6 3.2 1.293 4.56 1 C 5.92 0.707 7.4 0.467 9 0.28 C 10.58 0.096 12.169 0.003 13.76 0 C 15.093 0 16.013 0.173 16.52 0.52 C 17.027 0.84 17.28 1.2 17.28 1.6 C 17.28 1.92 16.813 2.253 15.88 2.6 C 14.973 2.92 13.787 3.213 12.32 3.48 C 10.754 3.736 9.18 3.936 7.6 4.08 C 5.978 4.237 4.35 4.317 2.72 4.32 Z" fill="rgba(0,0,0,0.9)"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer hidden pb-5">
+          <p class="text-sm text-gray-500 leading-relaxed mb-3">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam.</p>
+          <p class="text-sm text-gray-500 leading-relaxed mb-3">Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur.</p>
+          <p class="text-sm text-gray-500 leading-relaxed">At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger w-full flex justify-between items-center py-5 text-left">
+          <span class="text-sm font-medium text-gray-800">How does the automated reminder system work?</span>
+          <span class="faq-icon flex-shrink-0 ml-4" style="position:relative;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;">
+            <svg style="position:absolute;" width="17.28" height="4.32" viewBox="0 0 17.28 4.32" overflow="visible"><path d="M 2.72 4.32 C 2 4.32 1.36 4.16 0.8 3.84 C 0.267 3.493 0 3.12 0 2.72 C 0 2.48 0.413 2.213 1.24 1.92 C 2.093 1.6 3.2 1.293 4.56 1 C 5.92 0.707 7.4 0.467 9 0.28 C 10.58 0.096 12.169 0.003 13.76 0 C 15.093 0 16.013 0.173 16.52 0.52 C 17.027 0.84 17.28 1.2 17.28 1.6 C 17.28 1.92 16.813 2.253 15.88 2.6 C 14.973 2.92 13.787 3.213 12.32 3.48 C 10.754 3.736 9.18 3.936 7.6 4.08 C 5.978 4.237 4.35 4.317 2.72 4.32 Z" fill="rgba(0,0,0,0.9)"/></svg>
+            <svg class="faq-icon-vertical" style="position:absolute;" width="17.28" height="4.32" viewBox="0 0 17.28 4.32" overflow="visible"><path d="M 2.72 4.32 C 2 4.32 1.36 4.16 0.8 3.84 C 0.267 3.493 0 3.12 0 2.72 C 0 2.48 0.413 2.213 1.24 1.92 C 2.093 1.6 3.2 1.293 4.56 1 C 5.92 0.707 7.4 0.467 9 0.28 C 10.58 0.096 12.169 0.003 13.76 0 C 15.093 0 16.013 0.173 16.52 0.52 C 17.027 0.84 17.28 1.2 17.28 1.6 C 17.28 1.92 16.813 2.253 15.88 2.6 C 14.973 2.92 13.787 3.213 12.32 3.48 C 10.754 3.736 9.18 3.936 7.6 4.08 C 5.978 4.237 4.35 4.317 2.72 4.32 Z" fill="rgba(0,0,0,0.9)"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer hidden pb-5">
+          <p class="text-sm text-gray-500 leading-relaxed mb-3">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint.</p>
+          <p class="text-sm text-gray-500 leading-relaxed">Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger w-full flex justify-between items-center py-5 text-left">
+          <span class="text-sm font-medium text-gray-800">Can I integrate with my accounting software?</span>
+          <span class="faq-icon flex-shrink-0 ml-4" style="position:relative;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;">
+            <svg style="position:absolute;" width="17.28" height="4.32" viewBox="0 0 17.28 4.32" overflow="visible"><path d="M 2.72 4.32 C 2 4.32 1.36 4.16 0.8 3.84 C 0.267 3.493 0 3.12 0 2.72 C 0 2.48 0.413 2.213 1.24 1.92 C 2.093 1.6 3.2 1.293 4.56 1 C 5.92 0.707 7.4 0.467 9 0.28 C 10.58 0.096 12.169 0.003 13.76 0 C 15.093 0 16.013 0.173 16.52 0.52 C 17.027 0.84 17.28 1.2 17.28 1.6 C 17.28 1.92 16.813 2.253 15.88 2.6 C 14.973 2.92 13.787 3.213 12.32 3.48 C 10.754 3.736 9.18 3.936 7.6 4.08 C 5.978 4.237 4.35 4.317 2.72 4.32 Z" fill="rgba(0,0,0,0.9)"/></svg>
+            <svg class="faq-icon-vertical" style="position:absolute;" width="17.28" height="4.32" viewBox="0 0 17.28 4.32" overflow="visible"><path d="M 2.72 4.32 C 2 4.32 1.36 4.16 0.8 3.84 C 0.267 3.493 0 3.12 0 2.72 C 0 2.48 0.413 2.213 1.24 1.92 C 2.093 1.6 3.2 1.293 4.56 1 C 5.92 0.707 7.4 0.467 9 0.28 C 10.58 0.096 12.169 0.003 13.76 0 C 15.093 0 16.013 0.173 16.52 0.52 C 17.027 0.84 17.28 1.2 17.28 1.6 C 17.28 1.92 16.813 2.253 15.88 2.6 C 14.973 2.92 13.787 3.213 12.32 3.48 C 10.754 3.736 9.18 3.936 7.6 4.08 C 5.978 4.237 4.35 4.317 2.72 4.32 Z" fill="rgba(0,0,0,0.9)"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer hidden pb-5">
+          <p class="text-sm text-gray-500 leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger w-full flex justify-between items-center py-5 text-left">
+          <span class="text-sm font-medium text-gray-800">What currencies do you support?</span>
+          <span class="faq-icon flex-shrink-0 ml-4" style="position:relative;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;">
+            <svg style="position:absolute;" width="17.28" height="4.32" viewBox="0 0 17.28 4.32" overflow="visible"><path d="M 2.72 4.32 C 2 4.32 1.36 4.16 0.8 3.84 C 0.267 3.493 0 3.12 0 2.72 C 0 2.48 0.413 2.213 1.24 1.92 C 2.093 1.6 3.2 1.293 4.56 1 C 5.92 0.707 7.4 0.467 9 0.28 C 10.58 0.096 12.169 0.003 13.76 0 C 15.093 0 16.013 0.173 16.52 0.52 C 17.027 0.84 17.28 1.2 17.28 1.6 C 17.28 1.92 16.813 2.253 15.88 2.6 C 14.973 2.92 13.787 3.213 12.32 3.48 C 10.754 3.736 9.18 3.936 7.6 4.08 C 5.978 4.237 4.35 4.317 2.72 4.32 Z" fill="rgba(0,0,0,0.9)"/></svg>
+            <svg class="faq-icon-vertical" style="position:absolute;" width="17.28" height="4.32" viewBox="0 0 17.28 4.32" overflow="visible"><path d="M 2.72 4.32 C 2 4.32 1.36 4.16 0.8 3.84 C 0.267 3.493 0 3.12 0 2.72 C 0 2.48 0.413 2.213 1.24 1.92 C 2.093 1.6 3.2 1.293 4.56 1 C 5.92 0.707 7.4 0.467 9 0.28 C 10.58 0.096 12.169 0.003 13.76 0 C 15.093 0 16.013 0.173 16.52 0.52 C 17.027 0.84 17.28 1.2 17.28 1.6 C 17.28 1.92 16.813 2.253 15.88 2.6 C 14.973 2.92 13.787 3.213 12.32 3.48 C 10.754 3.736 9.18 3.936 7.6 4.08 C 5.978 4.237 4.35 4.317 2.72 4.32 Z" fill="rgba(0,0,0,0.9)"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer hidden pb-5">
+          <p class="text-sm text-gray-500 leading-relaxed mb-3">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+          <p class="text-sm text-gray-500 leading-relaxed">Totam rem aperiam eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo nemo enim ipsam voluptatem.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger w-full flex justify-between items-center py-5 text-left">
+          <span class="text-sm font-medium text-gray-800">How secure is my data?</span>
+          <span class="faq-icon flex-shrink-0 ml-4" style="position:relative;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;">
+            <svg style="position:absolute;" width="17.28" height="4.32" viewBox="0 0 17.28 4.32" overflow="visible"><path d="M 2.72 4.32 C 2 4.32 1.36 4.16 0.8 3.84 C 0.267 3.493 0 3.12 0 2.72 C 0 2.48 0.413 2.213 1.24 1.92 C 2.093 1.6 3.2 1.293 4.56 1 C 5.92 0.707 7.4 0.467 9 0.28 C 10.58 0.096 12.169 0.003 13.76 0 C 15.093 0 16.013 0.173 16.52 0.52 C 17.027 0.84 17.28 1.2 17.28 1.6 C 17.28 1.92 16.813 2.253 15.88 2.6 C 14.973 2.92 13.787 3.213 12.32 3.48 C 10.754 3.736 9.18 3.936 7.6 4.08 C 5.978 4.237 4.35 4.317 2.72 4.32 Z" fill="rgba(0,0,0,0.9)"/></svg>
+            <svg class="faq-icon-vertical" style="position:absolute;" width="17.28" height="4.32" viewBox="0 0 17.28 4.32" overflow="visible"><path d="M 2.72 4.32 C 2 4.32 1.36 4.16 0.8 3.84 C 0.267 3.493 0 3.12 0 2.72 C 0 2.48 0.413 2.213 1.24 1.92 C 2.093 1.6 3.2 1.293 4.56 1 C 5.92 0.707 7.4 0.467 9 0.28 C 10.58 0.096 12.169 0.003 13.76 0 C 15.093 0 16.013 0.173 16.52 0.52 C 17.027 0.84 17.28 1.2 17.28 1.6 C 17.28 1.92 16.813 2.253 15.88 2.6 C 14.973 2.92 13.787 3.213 12.32 3.48 C 10.754 3.736 9.18 3.936 7.6 4.08 C 5.978 4.237 4.35 4.317 2.72 4.32 Z" fill="rgba(0,0,0,0.9)"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer hidden pb-5">
+          <p class="text-sm text-gray-500 leading-relaxed mb-3">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit sed quia consequuntur magni dolores.</p>
+          <p class="text-sm text-gray-500 leading-relaxed">Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam nisi ut aliquid ex ea commodi consequatur quis autem vel eum.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.faq-trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest('.faq-item');
+      const answer = item.querySelector('.faq-answer');
+      const isOpen = item.classList.contains('open');
+
+      // Close all
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.querySelector('.faq-answer').classList.add('hidden');
+        i.classList.remove('open');
+      });
+
+      // Open clicked if it was closed
+      if (!isOpen) {
+        answer.classList.remove('hidden');
+        item.classList.add('open');
+      }
+    });
+  });
+</script>
+
+<!-- FOOTER -->
+<footer class="py-16 px-6 border-t border-gray-100 bg-white">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid grid-cols-5 gap-8 mb-12">
+      <div class="col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <svg width="28" height="18" viewBox="0 0 28 18" fill="none">
+            <ellipse cx="9" cy="9" rx="8.5" ry="8.5" stroke="#1e1e1e" stroke-width="1.8" fill="none"/>
+            <ellipse cx="19" cy="9" rx="8.5" ry="8.5" stroke="#1e1e1e" stroke-width="1.8" fill="none"/>
+          </svg>
+          <span class="font-semibold text-sm text-gray-900">Acctual</span>
+        </div>
+        <p class="text-xs text-gray-400 leading-relaxed">The invoicing tool built for creative professionals.</p>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold text-gray-700 mb-3 uppercase tracking-wide">Product</h4>
+        <ul class="space-y-2">
+          <li><a href="#" class="text-xs text-gray-400 hover:text-gray-600">Features</a></li>
+          <li><a href="#" class="text-xs text-gray-400 hover:text-gray-600">Pricing</a></li>
+          <li><a href="#" class="text-xs text-gray-400 hover:text-gray-600">Integrations</a></li>
+          <li><a href="#" class="text-xs text-gray-400 hover:text-gray-600">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold text-gray-700 mb-3 uppercase tracking-wide">Company</h4>
+        <ul class="space-y-2">
+          <li><a href="#" class="text-xs text-gray-400 hover:text-gray-600">About</a></li>
+          <li><a href="#" class="text-xs text-gray-400 hover:text-gray-600">Blog</a></li>
+          <li><a href="#" class="text-xs text-gray-400 hover:text-gray-600">Careers</a></li>
+          <li><a href="#" class="text-xs text-gray-400 hover:text-gray-600">Press</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold text-gray-700 mb-3 uppercase tracking-wide">Resources</h4>
+        <ul class="space-y-2">
+          <li><a href="#" class="text-xs text-gray-400 hover:text-gray-600">Help Center</a></li>
+          <li><a href="#" class="text-xs text-gray-400 hover:text-gray-600">Templates</a></li>
+          <li><a href="#" class="text-xs text-gray-400 hover:text-gray-600">Guides</a></li>
+          <li><a href="#" class="text-xs text-gray-400 hover:text-gray-600">API Docs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold text-gray-700 mb-3 uppercase tracking-wide">Legal</h4>
+        <ul class="space-y-2">
+          <li><a href="#" class="text-xs text-gray-400 hover:text-gray-600">Privacy</a></li>
+          <li><a href="#" class="text-xs text-gray-400 hover:text-gray-600">Terms</a></li>
+          <li><a href="#" class="text-xs text-gray-400 hover:text-gray-600">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pt-8 border-t border-gray-100 flex items-center justify-between">
+      <p class="text-xs text-gray-400">© 2024 Acctual. All rights reserved.</p>
+      <div class="flex items-center gap-4">
+        <a href="#" class="text-gray-300 hover:text-gray-500 text-xs">Twitter</a>
+        <a href="#" class="text-gray-300 hover:text-gray-500 text-xs">LinkedIn</a>
+        <a href="#" class="text-gray-300 hover:text-gray-500 text-xs">Instagram</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- VIDEO MODAL -->
+<div id="video-modal" style="position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.85);opacity:0;pointer-events:none;transition:opacity 0.35s cubic-bezier(0.16,1,0.3,1);">
+  <!-- Close backdrop -->
+  <div style="position:absolute;inset:0;" onclick="closeVideoModal()"></div>
+  <!-- Video container (9:16 Shorts ratio) -->
+  <div style="position:relative;z-index:1;width:min(340px,90vw);aspect-ratio:9/16;border-radius:16px;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,0.6);transform:scale(0.92);transition:transform 0.45s cubic-bezier(0.16,1,0.3,1);" id="video-container">
+    <div id="yt-player"></div>
+  </div>
+  <!-- Close button -->
+  <button onclick="closeVideoModal()" style="position:absolute;top:20px;right:20px;z-index:2;width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.15);border-radius:9999px;backdrop-filter:blur(8px);">
+    <svg style="position:absolute;transform:rotate(45deg);" width="17.28" height="4.32" viewBox="0 0 17.28 4.32" overflow="visible"><path d="M 2.72 4.32 C 2 4.32 1.36 4.16 0.8 3.84 C 0.267 3.493 0 3.12 0 2.72 C 0 2.48 0.413 2.213 1.24 1.92 C 2.093 1.6 3.2 1.293 4.56 1 C 5.92 0.707 7.4 0.467 9 0.28 C 10.58 0.096 12.169 0.003 13.76 0 C 15.093 0 16.013 0.173 16.52 0.52 C 17.027 0.84 17.28 1.2 17.28 1.6 C 17.28 1.92 16.813 2.253 15.88 2.6 C 14.973 2.92 13.787 3.213 12.32 3.48 C 10.754 3.736 9.18 3.936 7.6 4.08 C 5.978 4.237 4.35 4.317 2.72 4.32 Z" fill="white"/></svg>
+    <svg style="position:absolute;transform:rotate(-45deg);" width="17.28" height="4.32" viewBox="0 0 17.28 4.32" overflow="visible"><path d="M 2.72 4.32 C 2 4.32 1.36 4.16 0.8 3.84 C 0.267 3.493 0 3.12 0 2.72 C 0 2.48 0.413 2.213 1.24 1.92 C 2.093 1.6 3.2 1.293 4.56 1 C 5.92 0.707 7.4 0.467 9 0.28 C 10.58 0.096 12.169 0.003 13.76 0 C 15.093 0 16.013 0.173 16.52 0.52 C 17.027 0.84 17.28 1.2 17.28 1.6 C 17.28 1.92 16.813 2.253 15.88 2.6 C 14.973 2.92 13.787 3.213 12.32 3.48 C 10.754 3.736 9.18 3.936 7.6 4.08 C 5.978 4.237 4.35 4.317 2.72 4.32 Z" fill="white"/></svg>
+  </button>
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+  var ytPlayer = null;
+  var ytReady = false;
+
+  function onYouTubeIframeAPIReady() {
+    ytReady = true;
+  }
+
+  function openVideoModal() {
+    const modal = document.getElementById('video-modal');
+    const container = document.getElementById('video-container');
+    modal.style.opacity = '1';
+    modal.style.pointerEvents = 'auto';
+    container.style.transform = 'scale(1)';
+    document.body.style.overflow = 'hidden';
+
+    const w = container.offsetWidth;
+    const h = container.offsetHeight;
+
+    ytPlayer = new YT.Player('yt-player', {
+      width: w,
+      height: h,
+      videoId: 'J-boO2T_BHU',
+      playerVars: { autoplay: 1, mute: 0, controls: 1, playsinline: 1, rel: 0 },
+      events: {
+        onReady: function(e) {
+          e.target.setVolume(100);
+          e.target.playVideo();
+        }
+      }
+    });
+  }
+
+  function closeVideoModal() {
+    const modal = document.getElementById('video-modal');
+    const container = document.getElementById('video-container');
+    modal.style.opacity = '0';
+    modal.style.pointerEvents = 'none';
+    container.style.transform = 'scale(0.92)';
+    document.body.style.overflow = '';
+    if (ytPlayer) {
+      ytPlayer.stopVideo();
+      ytPlayer.destroy();
+      ytPlayer = null;
+      document.getElementById('yt-player').innerHTML = '';
+    }
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeVideoModal();
+  });
+</script>
+
+</body>
+</html>
